@@ -1,0 +1,219 @@
+/* The right-hand look surface stays empty in a wide arc inside the thumb buttons. */
+.touch-mode #touch{--pad:calc(clamp(43px,11.55vmin,62px)*var(--controls));--edge:max(var(--safe-r),3vw);--joy:calc(var(--pad)*2.37);--y:calc(var(--safe-b) + 3.3vh);opacity:var(--opacity)}
+.touch-mode #touch .touchbtn{width:var(--pad);height:var(--pad);background:radial-gradient(#0d1514b9,#0c1210a8);border:1px solid #e2dac47d;color:#f3efe2;box-shadow:0 2px 5px #04040359,inset 0 0 8px #0203038c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.touch-mode #touch .touchbtn svg{width:46%;height:46%;stroke-width:1.6}
+.touch-mode #touch .touchbtn small,.touch-mode .stick small{font:500 clamp(10px,2.47vmin,13px)/1.06 var(--sans);letter-spacing:.03em;color:#eeeada}
+.touch-mode #touch .touchbtn small{pointer-events:none}
+.touch-mode #touch .tbar{gap:6px;top:max(3.35vh,env(safe-area-inset-top));right:var(--edge)}
+.touch-mode #touch .tbar .touchbtn{width:clamp(39px,9.9vmin,52px);height:clamp(39px,9.9vmin,52px);border-color:#dfdac04f;background:#0b1311a1;border-radius:9px}
+.touch-mode #touch .tbar svg{width:54%;height:54%}
+.touch-mode #touch .stick{left:calc(var(--safe-l) + var(--joy)*.88);top:calc(100% - var(--y) - var(--joy)*.6);width:var(--joy);height:var(--joy);background:radial-gradient(#0206031c 0 37%,#121b1857 38% 68%,#0008 69%);border-color:#eadfc777;box-shadow:0 0 0 4px #080d0e42}
+.touch-mode #touch .stick i{width:43%;height:43%;border:1px solid #f8edd4b5;background:radial-gradient(ellipse at 45% 30%,#dbd4bf99,#bbad8b4d);box-shadow:0 4px 13px #030609ad}
+.touch-mode #touch .stick b{position:absolute;top:8%;width:12%;height:12%;transform:rotate(45deg);border:solid #d7c8a1;border-width:2px 0 0 2px}
+.touch-mode #touch .stick small{position:absolute;bottom:10%;letter-spacing:.12em}
+.touch-mode #touch .stick.pressed small{opacity:0}
+.touch-mode #touch .stick.rush i{background:#8f3327;border-color:#ffd798}
+.touch-mode #touch .stick.rush b{border-color:#ed9d67;top:-6%}
+.touch-mode #touch .hand{width:calc(var(--pad)*1.49);height:calc(var(--pad)*1.49);right:calc(var(--edge) + var(--pad)*.26);bottom:calc(var(--y) + var(--pad)*.47);border-width:1.45px;box-shadow:0 0 0 4px #04070665,0 0 0 5px #f5e7bc42,inset 0 0 8px #0008}
+.touch-mode #touch .hand small{font-size:clamp(11px,2.99vmin,14px);letter-spacing:.14em}
+.touch-mode #touch .light{right:var(--edge);bottom:calc(var(--y) + var(--pad)*2.38)}
+.touch-mode #touch .marble{right:calc(var(--edge) + var(--pad)*1.46);bottom:calc(var(--y) + var(--pad)*2.24)}
+.touch-mode #touch .duck{right:calc(var(--edge) + var(--pad)*2.11);bottom:calc(var(--y) + var(--pad)*.88)}
+.touch-mode #touch .quickturn{right:calc(var(--edge) + var(--pad)*3.36);bottom:var(--y)}
+.touch-mode #touch .closerdoor{bottom:calc(var(--y) + var(--pad)*1.88);right:calc(var(--edge) + var(--pad)*3.04);background:#763021bd;border-color:#eeac87;box-shadow:0 0 10px #cf543350}
+.touch-mode #touch .run{bottom:calc(var(--y) + var(--pad)*1.27);left:calc(var(--safe-l) + var(--joy)*1.57)}
+.touch-mode #touch .touchbtn.active,.touch-mode #touch .touchbtn:active,.touch-mode #touch .hand.lit{color:#fff0da;background:radial-gradient(ellipse at 45% 35%,#bd5b46cf,#601912d4);border-color:#ffc49a}
+.touch-mode #touch .light.lit{color:#ffdfa2;background:#493718b9;border-color:#e8c68f99}
+.touch-mode #touch.held>:not(.hand):not(.tbar),.touch-mode #touch.saving>:not(.hand):not(.tbar){opacity:.12;pointer-events:none}
+.touch-mode #vitals{bottom:calc(2vh + 3px);left:calc(var(--safe-l) + 2.8vw)}
+.touch-mode #party{top:max(56px,14.7vh);right:max(var(--safe-r),3vw);font-size:clamp(11px,2.75vmin,15px);line-height:1.48}
+.touch-mode #locator{left:var(--safe-l);top:max(4vh,env(safe-area-inset-top))}
+.touch-mode #direction{left:var(--safe-l)}
+.touch-mode #captions{max-width:47vw;text-align:center}
+.touch-mode #message{width:45vw;text-align:center;font-size:clamp(12px,3.6vmin,18px)}
+.touch-mode #status{width:43vw}
+.touch-mode #hud #brace{pointer-events:none}
+.touch-mode.swap #touch{transform:scaleX(-1)}
+.touch-mode.swap #touch .touchbtn,.touch-mode.swap #touch .stick{transform:scaleX(-1)}
+.touch-mode.swap #touch .stick{transform:translate(-50%,-50%) scaleX(-1)}
+.touch-mode.swap #locator,.touch-mode.swap #direction{left:auto;right:var(--safe-r);text-align:right;border-left:0;border-right:2px solid #c77e55;padding:.3em .8em}
+.touch-mode.swap #party{right:auto;left:var(--safe-l);text-align:left}
+.touch-mode .dim,.touch-mode .sheet,.touch-mode .paper,.touch-mode .device,.touch-mode .entries,.touch-mode .manual,.touch-mode .details{touch-action:pan-y}
+.mobileBinds .touchHelp{display:grid;grid-template-columns:auto 4em 1fr;gap:.78rem;margin:.47rem 0;align-items:center}
+.mobileBinds .touchHelp b{color:#e1c493}
+.mobileBinds span{font:400 .92rem/1.56 var(--sans);color:#c0beae}
+@media (orientation:landscape) and (max-height:540px){
+ .touch-mode{font-size:clamp(13px,3.66vh,16px)}
+ .touch-mode .homebody{top:46.5%;gap:5vh;left:max(8vw,var(--safe-l))}
+ .touch-mode .homefoot{bottom:max(var(--safe-b),2vh)}
+ .touch-mode .sheet{max-height:94dvh;padding:13px 20px;max-width:calc(100vw - var(--safe-l) - var(--safe-r))}
+ .touch-mode .sheet .back{top:5px;right:7px}
+ .touch-mode .panelhead{padding:0 0 6px;margin:0 0 9px;display:flex;align-items:baseline;gap:1.14em}
+ .touch-mode .panelhead h2{font-size:1.27rem;margin:.14em 0;order:-1}
+ .touch-mode .panelhead p{font-size:.85rem;margin:0}
+ .touch-mode .panelhead .kicker{font-size:.78rem}
+ .touch-mode .shiftSolo.sheet,.touch-mode .shiftOnline.sheet{width:min(95vw,866px)}
+ .touch-mode .shiftSolo .stack{display:grid;grid-template-columns:1.22fr 1fr;gap:7px 19px;align-items:center}
+ .touch-mode .shiftSolo .chooser{grid-column:1;grid-row:1/4;align-self:stretch}
+ .touch-mode .shiftSolo .chooser .shifts{grid-template-columns:repeat(2,1fr)}
+ .touch-mode .shiftSolo .shiftbrief{font-size:.82rem;gap:.6em;flex-wrap:wrap;line-height:1.34;padding:.6em 0 0}
+ .touch-mode .shiftSolo .shiftbrief span{font-size:.82rem}
+ .touch-mode .shiftSolo .shift{height:clamp(58px,17.5vh,92px);justify-content:flex-end;padding:.22em .56em}
+ .touch-mode .shift i{font-size:.72rem}
+ .touch-mode .shift b{font-size:1.12rem}
+ .touch-mode .shiftSolo .choice{grid-column:2;gap:5px}
+ .touch-mode .shiftSolo .choice button{padding:.39em .2em}
+ .touch-mode .shiftSolo .choice small{display:block;margin:.35em 0 0;font-size:.72em}
+ .touch-mode .shiftSolo #difDesc{grid-column:2;font-size:.88rem}
+ .touch-mode .shiftSolo .assist-toggle{grid-column:2;padding:.62rem}
+ .touch-mode .shiftSolo .assist-toggle span{gap:.39em}
+ .touch-mode .shiftSolo .assist-toggle small,.touch-mode .shiftSolo .stack>.small:not(.flex){display:none}
+ .touch-mode .shiftSolo .shiftbuttons{grid-column:2;grid-row:4;gap:.46rem}
+ .touch-mode .shiftSolo .shiftbuttons button{white-space:nowrap;font-size:.95rem;padding:.4em;min-height:43px}
+ .touch-mode .shiftSolo .stack>.flex{grid-column:1;grid-row:4;justify-content:flex-start;gap:1rem}
+ .touch-mode .shiftSolo .stack>.flex button{font-size:.94rem}
+ .touch-mode .shiftOnline.sheet{display:grid;grid-template-columns:1.22fr 1fr;align-items:center;gap:6px 23px}
+ .touch-mode .shiftOnline .panelhead{grid-column:1/-1;margin:0}
+ .touch-mode .shiftOnline .field{margin:0}
+ .touch-mode .shiftOnline .field:has(#name){grid-row:2;grid-column:2}
+ .touch-mode .shiftOnline #name{font-size:1rem;padding:.39em .7em;min-height:39px}
+ .touch-mode .shiftOnline .chooser{grid-row:2;grid-column:1;margin:.5rem auto;width:100%}
+ .touch-mode .shiftOnline .shift{padding:.5em;height:19vh}
+ .touch-mode .shiftOnline .assist-toggle{grid-column:1;grid-row:3;margin:0;padding:.55em}
+ .touch-mode .shiftOnline [data-act=create]{grid-column:1;grid-row:4;padding:.82rem}
+ .touch-mode .shiftOnline .rule{display:none}
+ .touch-mode .shiftOnline .field:has(#invite){grid-column:2;grid-row:3}
+ .touch-mode .shiftOnline .joinform{gap:.6em}
+ .touch-mode .shiftOnline .joinform #invite{min-width:0;font-size:1.18rem}
+ .touch-mode .shiftOnline .joinform button{white-space:nowrap;padding:.71rem}
+ .touch-mode .shiftOnline .meta{grid-column:2;grid-row:4;font-size:.79rem}
+ .touch-mode .shiftOnline .returnrooms{grid-column:1/-1;margin:0}
+ .touch-mode .sheet:has(.lobbyactions){width:min(92vw,826px);display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
+ .touch-mode .sheet:has(.lobbyactions) .panelhead{grid-column:1/-1}
+ .touch-mode .sheet:has(.lobbyactions) .roomcode{font-size:1.31rem}
+ .touch-mode .sheet:has(.lobbyactions) .squad{grid-column:1;margin:.64rem 0 .2rem}
+ .touch-mode .sheet:has(.lobbyactions) .slot{padding:.49em;min-height:37px}
+ .touch-mode .lobbyactions{grid-column:2;grid-row:2/4;gap:.62em}
+ .touch-mode .lobbyactions .choice button{padding:.39em .12em}
+ .touch-mode .lobbyactions .shift{height:54px;padding:.22em .36em}
+ .touch-mode .lobbyactions .shift b{font-size:.94rem}
+ .touch-mode .lobbyactions .small{display:none}
+ .touch-mode .lobbyactions .btn.big{padding:.82em}
+ .touch-mode .sheet.mapbox{padding:4px 13px 7px}
+ .touch-mode .apparatus{padding:13px 31px 10px}
+ .touch-mode .paperbox .paper{padding:1rem 1.9rem}
+ .touch-mode .paperbox .writing{font-size:1.06rem;line-height:1.66}
+ .touch-mode .intro .storyintro p{font-size:1.21rem}
+ .touch-mode .end .final{max-height:94vh;overflow:auto}
+ .touch-mode .end .final .endstats{margin:1.35rem auto .79rem;gap:.88rem}
+ .touch-mode .end .lastlines p{font-size:1rem}
+ .touch-mode #hints{display:none}
+ .touch-mode .options .opt{min-height:33px}
+ .touch-mode .options{gap:.5rem 1.35rem}
+ .touch-mode .options .range{gap:.4rem}
+ .touch-mode #direction{top:12%;max-width:36vw;padding:.23em .68em .44em}
+ .touch-mode #direction span{font-size:.93em}
+ .touch-mode #captions{bottom:6%;font-size:.84rem}
+}
+@media(orientation:portrait){
+ .touch-mode #touch{--edge:var(--safe-r);--pad:min(13vw,max(40px,7.35vh),calc(clamp(40px,10.8vw,56px)*var(--controls)));--y:calc(var(--safe-b) + 6vh);--joy:calc(var(--pad)*2.21)}
+ .touch-mode #touch .hand{bottom:calc(var(--y) + var(--pad)*1.37)}
+ .touch-mode #touch .duck{bottom:var(--y);right:calc(var(--edge) + var(--pad)*1.75)}
+ .touch-mode #touch .marble{bottom:calc(var(--y) + var(--pad)*3.35);right:calc(var(--edge) + var(--pad)*1.99)}
+ .touch-mode #touch .light{bottom:calc(var(--y) + var(--pad)*3.41);right:var(--edge)}
+ .touch-mode #touch .quickturn{right:var(--edge)}
+ .touch-mode #touch .closerdoor{bottom:calc(var(--y) + var(--pad)*1.73);right:calc(var(--edge) + var(--pad)*2.42)}
+ .touch-mode #touch .run{bottom:calc(var(--y) + var(--pad)*2.79);left:calc(var(--safe-l) + var(--joy)*.77)}
+ .touch-mode #direction{max-width:59vw}
+ .touch-mode #party{top:max(23.2%,155px);right:var(--safe-r)}
+ .touch-mode #message,.touch-mode #status{width:76vw;max-width:76vw}
+ .touch-mode #status{top:26%}
+ .touch-mode #locator{top:4%;letter-spacing:.1em}
+ .touch-mode #prompt{letter-spacing:.04em;gap:.43em;padding-inline:1em}
+ .touch-mode #touch .tbar{gap:4px}
+}
+@media(max-height:354px) and (orientation:landscape){
+ .touch-mode .shiftSolo .shiftbrief span,.touch-mode .shiftOnline .meta{display:none}
+ .touch-mode #touch{--pad:calc(40px*var(--controls))}
+}
+
+@media(max-height:540px){
+ .touch-mode .closer .device:not(.apparatus){padding:1.25rem 2.4rem .49rem}
+ .touch-mode .device .dialturn{height:41px;min-width:57px}
+ .touch-mode .device:not(.apparatus) #fail:empty{display:none}
+}
+@media(max-height:365px){
+ .touch-mode .device:not(.apparatus) :is(.meter,.dials,.switches){margin-top:.42rem;padding:.38em}
+ .touch-mode .device:not(.apparatus) .push{margin-top:.48em}
+ .touch-mode .device:not(.apparatus) .panelhint{margin-top:.35em}
+}
+
+
+.donefields{display:none}
+@media (orientation:landscape){
+ .touch-mode #page.entering .shiftOnline.sheet{
+   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.32fr) auto;
+   grid-template-rows:auto;gap:10px;align-items:end;align-self:start;
+   width:min(94vw,940px);max-height:none;margin-top:calc(var(--ime-top,0px) + 6px);padding:9px 15px 13px
+ }
+ .touch-mode #page.entering .shiftOnline.sheet>:not(.field,.donefields){display:none}
+ .touch-mode #page.entering .shiftOnline.sheet>.field{grid-row:1;grid-column:auto;margin:0;min-width:0}
+ .touch-mode #page.entering .shiftOnline.sheet input{height:44px;font-size:16px;min-width:0}
+ .touch-mode #page.entering .shiftOnline.sheet button.btn{min-height:44px;padding:0 .81em}
+ .touch-mode #page.entering .shiftOnline.sheet .donefields{display:block;grid-row:1;grid-column:3}
+ .touch-mode #page.entering .shiftOnline.sheet .joinform button{background:#833427;border-color:#aa5343}
+}
+@media (orientation:portrait){
+ .touch-mode #page.entering .shiftOnline.sheet{align-self:start;margin-top:calc(var(--ime-top,0px) + 8px)}
+ .touch-mode #page.entering .shiftOnline.sheet>:not(.field,.donefields){display:none}
+ .touch-mode #page.entering .shiftOnline.sheet .donefields{display:block;width:100%}
+ .touch-mode #page.entering .shiftOnline.sheet input{font-size:16px;min-height:44px}
+}
+
+
+/* Messages, tension gauge and restraints share one stack. The cursor
+   prompt and key legend are redundant while a strap is being timed. */
+#hud>#workzone{display:contents}
+#workzone>div{position:absolute;transition:opacity .25s}
+#hud:is(.captive,.rescuing)>#workzone{
+ display:flex;position:absolute;left:0;right:0;bottom:16%;flex-direction:column;gap:9px;align-items:center
+}
+#hud:is(.captive,.rescuing) #workzone>div{position:static;transform:none}
+#hud:is(.captive,.rescuing) #message{font-size:clamp(13px,1.9vmin,17px);width:min(81vw,510px);max-width:81vw;line-height:1.5;text-shadow:0 1px 3px black}
+#hud:is(.captive,.rescuing) :is(#hints,#center,#vitals,#prompt,#targets),
+#hud:is(.captive,.rescuing)~#mouseHint{display:none}
+#hud:is(.captive,.rescuing) #captions{bottom:6%;width:min(80vw,530px)}
+#hud.captive #captivity{border-block:1px solid #c0b18948;background:linear-gradient(90deg,#070a0b5c,#090b0ce8 26% 74%,#070a0b5c);line-height:1.65}
+#hud.captive .tied{display:flex;align-items:center;justify-content:center;gap:7px;margin-bottom:.18rem}
+#hud.captive .small{margin-top:.31rem}
+#hud #party>div{max-width:32vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hud #party span{font-size:.91em}
+@media(orientation:portrait){
+ #hud:is(.captive,.rescuing)>#workzone{bottom:38%}
+ #hud:is(.captive,.rescuing) #captions{bottom:30%}
+ #hud:is(.captive,.rescuing) #party{top:3vh;display:none}
+ #hud:is(.captive,.rescuing) #status{display:none}
+ .touch-mode #hud:not(.captive,.rescuing) #party>div{max-width:41vw}
+}
+@media(orientation:landscape) and (max-height:560px){
+ #hud:is(.captive,.rescuing)>#workzone{bottom:13%;gap:5px}
+ #hud:is(.captive,.rescuing) #captions{bottom:4.4%;font-size:12px}
+ #hud:is(.captive,.rescuing) #message{width:62vw;max-width:62vw;font-size:13px;line-height:1.35}
+ #hud:is(.captive,.rescuing) #status{display:none}
+ #hud:is(.captive,.rescuing) #direction{top:9%}
+ #hud:is(.captive,.rescuing) #locator{display:none}
+ #hud.captive #captivity{width:min(58vw,410px);padding:.52rem 1rem;font-size:14px}
+ #hud.captive .needle{width:88%;margin:.88em auto}
+ #hud.rescuing #brace{padding:.81em 1.14em;width:min(54vw,414px)}
+ #hud.rescuing #brace .tension{margin:.92em 0}
+ #hud.rescuing #brace .bheading{font-size:14px}
+ #hud.rescuing #brace .bheading>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+ #hud.rescuing #brace .clasps{flex-shrink:0}
+ #hud #party>div{max-width:33vw}
+}
+@media(orientation:landscape) and (max-height:380px){
+ #hud:is(.captive,.rescuing) #destfloor{display:none}
+ #hud:is(.captive,.rescuing) #direction{top:5.4%}
+ #hud:is(.captive,.rescuing) #party{line-height:1.31}
+ #hud:is(.captive,.rescuing) #workzone #message{max-width:54vw}
+}

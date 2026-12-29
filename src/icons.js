@@ -1,0 +1,43 @@
+const paths={
+  camera:'<path d="M2 7h4l1-3h6l1 3h7v13H2zM18 10h.1"/><circle cx="10.8" cy="13.3" r="4.2"/><path d="M19 1v4m-2-2h4"/>',
+  timer:'<circle cx="12" cy="13" r="8.2"/><path d="M12 8v5l3 2M3 5l4-3m10 0 4 3M6 20l-1 2m13-2 1 2"/>',
+  wedge:'<path d="M2 17 19 7v11H2zm10-6v6m3-8v8m4-5c5-3 5 7 1 5"/>',
+  clamp:'<circle cx="5.7" cy="18" r="3.1"/><circle cx="18.3" cy="18" r="3.1"/><path d="M7.9 15.7 15.8 6V2M16.1 15.7 8.2 6V2M10 16h4"/>',
+  boots:'<path d="M8 3H4v9l-2 3v3c0 2 2 3 5 3h13c2-2 2-5-1-6l-6-2-2-9zM4 7l7 1m-8 9h17m-10-4 3-2m0 4 2-1"/>',
+  pack:'<path d="M4 20V9a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v11M3 20h18v2H3zM8 4V2h8v2M8 20v-7h8v7M5 10h14"/>',
+  download:'<path d="M12 2v13m-5-5 5 5 5-5M3 15v4.5A1.5 1.5 0 0 0 4.5 21h15a1.5 1.5 0 0 0 1.5-1.5V15"/>',
+  turn:'<path d="M5 19V10a7 7 0 0 1 14 0v7M13 12l6 6 4-6"/><path d="M5 22h.01"/>',
+  door:'<path d="M3 20V3h13v17M9 21h12M15 5l-6 2v14l6-2zM11.4 13h.05M21 7v6m0 0-3-3m3 3 2-3"/>',
+  audio:'<path d="M11 4 6 9H2v6h4l5 5zM15 8q4 4 0 8M18 4q8 8 0 16"/>',
+  mute:'<path d="M11 4 6 9H2v6h4l5 5zM16 9l6 6m0-6-6 6"/>',
+  expand:'<path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>',
+  shrink:'<path d="M9 3v6H3m18 0h-6V3M3 15h6v6m6 0v-6h6"/>',
+  phones:'<path d="M2.5 15v-3a9.5 9.5 0 0 1 19 0v3M3 14q-1.5 0-1 4 0 3 3 3h2v-8H5q-1.5 0-2 1ZM21 14q1.5 0 1 4 0 3-3 3h-2v-8h2q1.5 0 2 1Z"/>',
+  close:'<path d="M5 5l14 14M5 19 19 5"/>',
+  check:'<path d="m4 13 5 5 11-13"/>',
+  plus:'<path d="M12 4v16M4 12h16"/>',
+  person:'<circle cx="12" cy="7" r="3.8"/><path d="M4 21v-1a8 6 0 0 1 16 0v1"/>',
+  users:'<circle cx="9" cy="7" r="3.4"/><path d="M2 21v-1a7 6 0 0 1 14 0v1M16 4a3.4 3.4 0 0 1 0 6.3M18 14q4 1 4 7"/>',
+  copy:'<rect x="8" y="8" width="12" height="13" rx="1.2"/><path d="M15 5V3H3v13h2"/>',
+  book:'<path d="M3 5q4-2 9 1 5-3 9-1v14q-5-1.5-9 1-4-2.5-9-1zM12 6v14"/>',
+  map:'<path d="m2 5 7-2 6 2 7-2v16l-7 2-6-2-7 2zM9 3v16M15 5v16"/>',
+  lamp:'<path d="m8 3-3 7 3 4v7h8v-7l3-4-3-7ZM7 9h10M11 16h2"/>',
+  torch:'<path d="M5 3h14v5l-4 4v9H9v-9L5 8Zm0 4h14m-8 7h2"/>',
+  cross:'<path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z"/>',
+  run:'<circle cx="15.7" cy="4" r="2"/><path d="M4 11l4-4 5 1 3 5h4M2 19h5l4-6 2-5M10.5 13l5 3 2 6"/>',
+  crouch:'<circle cx="16.7" cy="5" r="2"/><path d="M4 21h5l5-6-7-1 6-6 3 6h5m-8 7 5-4"/>',
+  hand:'<path d="M4 13c-2-2-4 .1-2.4 2.1L8 22h10q3-2 3-8V9a1.75 1.75 0 0 0-3.5 0v3-7a1.75 1.75 0 0 0-3.5 0v6-8a1.75 1.75 0 0 0-3.5 0v8-6a1.75 1.75 0 0 0-3.5 0v11z"/>',
+  spot:'<circle cx="12" cy="10" r="3"/><path d="M12 22c-8-9-8-10-8-13a8 8 0 0 1 16 0c0 3 0 4-8 13Z"/>',
+  pause:'<path d="M8 4v16M16 4v16" stroke-width="3"/>',
+  mote:'<circle cx="8" cy="16" r="5"/><path d="M12 8l5-5m-1 8 6-6M5 9l3-3"/>',
+  key:'<circle cx="8" cy="8" r="5"/><path d="M12 12l9 9m-4-4 3-3m-1 5 3-3"/>',
+  fuse:'<path d="M16 2l6 6L8 22l-6-6zM13 5l6 6M5 13l6 6m-3-3 8-8"/>',
+  films:'<path d="M3 6h17v15H3zm3 4h11M7 3h15v14M6 17l4-3 3 2 3-2 2 3"/>',
+  bell:'<path d="M3 17q3-2 3-7a6 6 0 0 1 12 0q0 5 3 7Z M9 20q3 4 6 0M12 2v2"/>',
+  ear:'<path d="M4 10a8 8 0 1 1 14 5q-2 2-3 5c-2 4-8 2-8-2M8 10a4 4 0 1 1 8 1q-1 2-3 3M3 4l18 17"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M10 2h4l1 3 2 1 3-1 2 4-2 2v2l2 2-2 4-3-1-2 1-1 3h-4l-1-3-2-1-3 1-2-4 2-2v-2L2 9l2-4 3 1 2-1z"/>'
+}
+export const icon=(id,sz=22)=>'<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.55" fill="none" stroke-linecap="round" stroke-linejoin="round">'+(paths[id]??'')+'</svg>'
+export const esc=t=>String(t).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))
+export const keyTag=k=>'<kbd>'+k+'</kbd>'
+export const iButton=(action,title,key=action,size=22)=>'<button data-act="'+action+'" class="bare" aria-label="'+title+'" title="'+title+'">'+icon(key,size)+'</button>'

@@ -1,0 +1,43 @@
+<!doctype html><html><head><base href="/"><link rel="icon" href="/bell.svg"><link rel="stylesheet" href="src/main.css"></head><body>
+<canvas id="world"></canvas><script type=module>
+import * as T from 'three'
+import {Stage} from '/src/stage.js'
+import {gameState,makePlayer} from '/src/game.js'
+import {settings} from '/src/shell.js'
+import * as layout from '/src/layout.js'
+window.T=T
+let url=new URLSearchParams(location.search)
+settings.quality=url.get('q')||'high'
+const t0=performance.now()
+const roster=[{name:'测试'}]
+if(url.has('team'))roster.push({name:'甲'},{name:'乙'},{name:'丙'})
+const s=gameState(roster,1,471,+url.get('c')||1)
+const stage=new Stage(document.getElementById('world'),settings)
+await stage.load(()=>{})
+window.stage=stage;window.s=s;window.p=s.players[0];window.settings=settings;window.layout=layout
+await stage.cast(s,0)
+console.log('LOADED',performance.now()-t0)
+window.shoot=(opt={})=>{
+  const {x,z,f,yaw=0,pitch=-.04,light=true,ghost,power=false,time=1,hand=true}=opt
+  Object.assign(p,{x:x??-.1,z:z??10.55,f:f||0,pitch,yaw,light})
+  if(ghost)Object.assign(s.ghost,{mode:'hunt',speed:3.1,yaw:Math.PI,target:0,f:f||0,attack:0},ghost)
+  else s.ghost.mode='asleep'
+  s.power=power
+  stage.force=true
+  stage.draw(s,p,.04,{time,fixed:true,noHand:!hand})
+  return [stage.r.info.render,stage.r.info.memory,stage.r.info.programs.length]
+}
+console.log(JSON.stringify(shoot()))
+window.benchmark=async(n=70)=>{
+ let start=performance.now(),total=0,dr=0
+ for(let i=0;i<n;i++){
+   await new Promise(requestAnimationFrame)
+   const before=performance.now()
+   p.yaw+=.0011
+   stage.draw(s,p,.02,{fixed:true,time:i*.025})
+   total+=performance.now()-before;dr+=stage.r.info.render.calls
+ }
+ return {fps:n*1000/(performance.now()-start),submit:total/n,draw:dr/n}
+}
+window.ready=true
+</script></body></html>

@@ -1,0 +1,13 @@
+.DS_Store
+node_modules/
+dist/
+.sites-runtime/
+.vite/
+.env*
+*.log
+._*
+coverage/
+*.pem
+*.key
+*.p12
+*.keystore

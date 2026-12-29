@@ -1,0 +1,33 @@
+#pocket{right:3.8vw;bottom:6.1%;display:flex;align-items:center;gap:.8em;color:#eddbc0;background:linear-gradient(90deg,transparent,#060909ba 23% 93%,transparent);padding:.66em .96em .66em 2.1em;border-bottom:1px solid #c1966269;font-size:clamp(13px,1.16vw,20px);pointer-events:none}
+#hud.has-pocket #hints{display:none}
+#pocket b{font-weight:500}
+#pocket svg{color:#d5ab79}
+#pocket.ready{background:linear-gradient(90deg,transparent,#672c19c7 20% 84%,#0b090890);border-color:#d69256}
+#pocket kbd{font:600 .95em var(--sans);border-color:#d0b383b3}
+#kitmeter{left:4.1%;bottom:14.6%;font:500 .94rem var(--sans);background:linear-gradient(90deg,#081211e6,transparent);border-left:2px solid #b48e59;color:#f1d6aa;letter-spacing:.04em;padding:.31em 1.44em .31em .63em}
+#hud:is(.captive,.rescuing) #kitmeter{display:none}
+.pockets .pocketAid{line-height:1.53;color:#f0d3a8;white-space:normal}
+#touch .tool{right:calc(var(--edge) + var(--pad)*1.46);bottom:calc(var(--y) + var(--pad)*2.24)}
+.touch-mode #touch .touchbtn.tool{border-color:#f4b878;background:radial-gradient(ellipse at 48% 25%,#6f4923ec,#211a10cc);color:#ffe4ac;box-shadow:0 0 0 2px #0007,inset 0 0 8px #17191573}
+.touch-mode #touch .tool.ready{border-color:#ffe2bc;background:radial-gradient(ellipse at 36% 35%,#ae4f33,#4f1c13e0);box-shadow:0 0 9px #cb6b477d}
+.touch-mode #touch.clamped.held>.tool{opacity:1;pointer-events:auto}
+.touch-mode #kitmeter{left:max(3.3vw,var(--safe-l));bottom:auto;top:32%;font-size:clamp(11px,2.84vmin,16px)}
+.touch-mode.swap #kitmeter{left:auto;right:max(3.3vw,var(--safe-r))}
+@media(orientation:landscape){
+ .touch-mode #touch.has-tool .tool{right:calc(var(--edge) + var(--pad)*2.86);bottom:calc(var(--y) + var(--pad)*2.24)}
+ .touch-mode #touch .closerdoor{right:calc(var(--edge) + var(--pad)*3.66);bottom:calc(var(--y) + var(--pad)*1.12)}
+}
+@media(orientation:portrait){
+ .touch-mode #touch .tool{bottom:calc(var(--y) + var(--pad)*4.64);right:calc(var(--edge) + var(--pad)*.61)}
+ .touch-mode #kitmeter{top:25.5%}
+ .touch-mode #hud:not(.rescuing,.captive) #workzone #message{bottom:auto;top:34.3%;line-height:1.56;max-width:90%;width:max-content;background:linear-gradient(90deg,transparent,#060a09bb 13% 87%,transparent);padding:.24em 1.35em}
+ .touch-mode #hud:not(.rescuing,.captive) #workzone #message:empty{display:none}
+}
+@media(orientation:landscape) and (max-width:777px), (orientation:landscape) and (max-aspect-ratio: 8/5){
+ .touch-mode #hud:not(.rescuing,.captive) #workzone #message{bottom:auto;top:32.5%;font-size:clamp(12px,2.97vmin,16px);max-width:48vw;background:radial-gradient(ellipse,#060808c9,transparent 75%);line-height:1.43}
+}
+@media(orientation:landscape){
+ .touch-mode #touch.has-tool.clamped.held .tool{right:calc(var(--edge) + var(--pad)*1.46)}
+ .touch-mode #touch.has-tool.clamped.held .marble{visibility:hidden}
+}
+@media(max-height:475px){#pocket{font-size:13px;right:2vw;bottom:4%;gap:.52em}}
