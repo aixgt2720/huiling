@@ -24,7 +24,7 @@
 需要 **Node.js 22.12.0 或更高版本**、npm 和 Git。也可以用 GitHub 的 **Code → Download ZIP** 下载并解压，然后在含有 `package.json` 的目录中从 `npm ci` 开始。
 
 ```sh
-git clone https://github.com/2720864541/huiling.git
+git clone https://github.com/aixgt2720/huiling.git
 cd huiling
 npm ci
 npm run dev
